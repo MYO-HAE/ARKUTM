@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UTM Link Generator | Ark Academy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #1a4d2e;
+            --primary-light: #2d6e45;
+            --accent: #ff6b35;
+            --accent-soft: #ffb088;
+            --bg: #faf9f7;
+            --surface: #ffffff;
+            --text: #1f1f1f;
+            --text-muted: #6b6b6b;
+            --border: #e5e3df;
+            --success: #10b981;
+            --shadow: rgba(26, 77, 46, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+            padding: 2rem 1rem;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        header {
+            margin-bottom: 3rem;
+            animation: slideDown 0.6s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-family: 'Fraunces', serif;
+            font-size: clamp(2rem, 5vw, 3.5rem);
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+            line-height: 1.1;
+            font-optical-sizing: auto;
+        }
+
+        .subtitle {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .main-card {
+            background: var(--surface);
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 4px 24px var(--shadow);
+            border: 1px solid var(--border);
+            animation: fadeIn 0.8s ease-out 0.2s backwards;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .form-section {
+            margin-bottom: 2rem;
+        }
+
+        .section-title {
+            font-family: 'Fraunces', serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-number {
+            font-family: 'IBM Plex Mono', monospace;
+            background: var(--accent);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .form-grid {
+            display: grid;
+            gap: 1.25rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        label {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .label-hint {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 0.875rem 1rem;
+            font-size: 1rem;
+            font-family: 'DM Sans', sans-serif;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            background: var(--bg);
+            color: var(--text);
+            transition: all 0.2s ease;
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background: var(--surface);
+            box-shadow: 0 0 0 4px rgba(26, 77, 46, 0.1);
+        }
+
+        input::placeholder {
+            color: var(--text-muted);
+        }
+
+        .quick-presets {
+            display: flex;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            margin-top: 0.5rem;
+        }
+
+        .preset-btn {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.75rem;
+            padding: 0.375rem 0.75rem;
+            background: var(--bg);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            color: var(--text-muted);
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+
+        .preset-btn:hover {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+            transform: translateY(-1px);
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1.5rem;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(26, 77, 46, 0.3);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .output-section {
+            margin-top: 2.5rem;
+            padding-top: 2.5rem;
+            border-top: 2px solid var(--border);
+            display: none;
+            animation: slideUp 0.5s ease-out;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .output-section.visible {
+            display: block;
+        }
+
+        .output-label {
+            font-family: 'Fraunces', serif;
+            font-size: 1.125rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .output-box {
+            position: relative;
+            background: var(--primary);
+            padding: 1.5rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .output-text {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.875rem;
+            color: var(--accent-soft);
+            word-break: break-all;
+            line-height: 1.8;
+        }
+
+        .copy-btn {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(8px);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.875rem;
+            font-weight: 500;
+            transition: all 0.2s ease;
+            font-family: 'DM Sans', sans-serif;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: translateY(-1px);
+        }
+
+        .copy-btn.copied {
+            background: var(--success);
+            border-color: var(--success);
+        }
+
+        .utm-breakdown {
+            background: var(--bg);
+            padding: 1.25rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+        }
+
+        .utm-breakdown-title {
+            font-weight: 600;
+            margin-bottom: 0.75rem;
+            color: var(--primary);
+            font-size: 0.875rem;
+        }
+
+        .utm-param {
+            display: flex;
+            gap: 1rem;
+            padding: 0.5rem 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .utm-param:last-child {
+            border-bottom: none;
+        }
+
+        .utm-param-name {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.813rem;
+            color: var(--text-muted);
+            min-width: 120px;
+        }
+
+        .utm-param-value {
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.813rem;
+            color: var(--text);
+            font-weight: 500;
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, rgba(255, 107, 53, 0.1) 0%, rgba(255, 176, 136, 0.1) 100%);
+            border-left: 4px solid var(--accent);
+            padding: 1rem 1.25rem;
+            border-radius: 8px;
+            margin-top: 2rem;
+            animation: fadeIn 0.8s ease-out 0.4s backwards;
+        }
+
+        .info-box-title {
+            font-weight: 600;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+        }
+
+        .info-box-text {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .info-box code {
+            font-family: 'IBM Plex Mono', monospace;
+            background: rgba(255, 107, 53, 0.15);
+            padding: 0.125rem 0.375rem;
+            border-radius: 4px;
+            font-size: 0.813rem;
+        }
+
+        @media (max-width: 640px) {
+            .main-card {
+                padding: 1.5rem;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .output-box {
+                padding: 1rem;
+            }
+
+            .copy-btn {
+                position: static;
+                width: 100%;
+                margin-top: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>UTM Link Generator</h1>
+            <p class="subtitle">Ark Academy Marketing Tools</p>
+        </header>
+
+        <div class="main-card">
+            <form id="utmForm">
+                <!-- Section 1: Base URL -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <span class="section-number">1</span>
+                        Base URL
+                    </h2>
+                    <div class="form-group">
+                        <label for="baseUrl">
+                            Destination URL
+                            <span class="label-hint">• Where should this link go?</span>
+                        </label>
+                        <input 
+                            type="text" 
+                            id="baseUrl" 
+                            placeholder="https://www.thearkacademy.io/product-page"
+                            required
+                        >
+                        <div style="font-size: 0.813rem; color: var(--text-muted); margin-top: 0.25rem; line-height: 1.5;">
+                            💡 Paste the full URL of your landing page or product page (e.g., https://www.thearkacademy.io/courses/mini-marvels)
+                        </div>
+                        <div class="quick-presets">
+                            <button type="button" class="preset-btn" data-url="https://www.thearkacademy.io">English Site</button>
+                            <button type="button" class="preset-btn" data-url="https://www.thearkacademy.co.kr">Korean Site</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 2: Campaign Details -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <span class="section-number">2</span>
+                        Campaign Details
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="yearMonth">
+                                Year-Month
+                                <span class="label-hint">• YYYYMM format</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="yearMonth" 
+                                placeholder="202512"
+                                pattern="\d{6}"
+                                value=""
+                                required
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="program">
+                                Program
+                                <span class="label-hint">• Which program?</span>
+                            </label>
+                            <select id="program" required>
+                                <option value="">Select program...</option>
+                                <option value="MiniMarvels">Mini Marvels (5-7세)</option>
+                                <option value="YoungInnovators">Young Innovators (8-11세)</option>
+                                <option value="FutureLeaders">Future Leaders (12-18세)</option>
+                                <option value="WinterCamp">Winter Camp 2026</option>
+                                <option value="SpringProgram">Spring Program</option>
+                                <option value="Custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="customProgramGroup" style="display: none;">
+                            <label for="customProgram">
+                                Custom Program Name
+                            </label>
+                            <input 
+                                type="text" 
+                                id="customProgram" 
+                                placeholder="Enter custom program name"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="source">
+                                Source
+                                <span class="label-hint">• Traffic origin</span>
+                            </label>
+                            <select id="source" required>
+                                <option value="">Select source...</option>
+                                <option value="Instagram">Instagram</option>
+                                <option value="KakaoTalk">KakaoTalk</option>
+                                <option value="SMS">SMS</option>
+                                <option value="Email">Email</option>
+                                <option value="Facebook">Facebook</option>
+                                <option value="Naver">Naver</option>
+                                <option value="GoogleAds">Google Ads</option>
+                                <option value="Influencer">Influencer</option>
+                                <option value="Direct">Direct</option>
+                                <option value="Custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="customSourceGroup" style="display: none;">
+                            <label for="customSource">
+                                Custom Source Name
+                            </label>
+                            <input 
+                                type="text" 
+                                id="customSource" 
+                                placeholder="Enter custom source"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="campaignType">
+                                Campaign Type
+                                <span class="label-hint">• What kind of campaign?</span>
+                            </label>
+                            <select id="campaignType" required>
+                                <option value="">Select type...</option>
+                                <option value="Earlybird">Early Bird</option>
+                                <option value="Influencer">Influencer Partnership</option>
+                                <option value="BlackFriday">Black Friday</option>
+                                <option value="Gonggu">공구 (Group Buy)</option>
+                                <option value="Retargeting">Retargeting</option>
+                                <option value="Organic">Organic</option>
+                                <option value="Paid">Paid Ad</option>
+                                <option value="Newsletter">Newsletter</option>
+                                <option value="Custom">Custom</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="customCampaignGroup" style="display: none;">
+                            <label for="customCampaign">
+                                Custom Campaign Type
+                            </label>
+                            <input 
+                                type="text" 
+                                id="customCampaign" 
+                                placeholder="Enter custom campaign type"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section 3: Optional Parameters -->
+                <div class="form-section">
+                    <h2 class="section-title">
+                        <span class="section-number">3</span>
+                        Optional Parameters
+                    </h2>
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="content">
+                                Content
+                                <span class="label-hint">• Optional: Ad variant, A/B test</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="content" 
+                                placeholder="e.g., VariantA, Post1, Story2"
+                            >
+                        </div>
+
+                        <div class="form-group">
+                            <label for="term">
+                                Term
+                                <span class="label-hint">• Optional: Keyword for paid search</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="term" 
+                                placeholder="e.g., ai education, english camp"
+                            >
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="generate-btn">
+                    Generate UTM Link →
+                </button>
+            </form>
+
+            <!-- Output Section -->
+            <div id="outputSection" class="output-section">
+                <div class="output-label">Generated Link</div>
+                <div class="output-box">
+                    <div id="generatedLink" class="output-text"></div>
+                    <button type="button" id="copyBtn" class="copy-btn">Copy</button>
+                </div>
+
+                <div class="utm-breakdown">
+                    <div class="utm-breakdown-title">UTM Parameters Breakdown</div>
+                    <div id="utmBreakdown"></div>
+                </div>
+            </div>
+
+            <!-- Info Box -->
+            <div class="info-box">
+                <div class="info-box-title">📊 UTM Naming Convention</div>
+                <div class="info-box-text">
+                    Follow the format: <code>YYYYMM_[Program]_[Source]_[CampaignType]</code><br>
+                    This ensures consistent tracking across all marketing channels and campaigns.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Auto-populate current year-month
+        const now = new Date();
+        const yearMonth = now.getFullYear().toString() + (now.getMonth() + 1).toString().padStart(2, '0');
+        document.getElementById('yearMonth').value = yearMonth;
+
+        // Handle custom field visibility
+        const programSelect = document.getElementById('program');
+        const customProgramGroup = document.getElementById('customProgramGroup');
+        const customProgramInput = document.getElementById('customProgram');
+
+        programSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'Custom') {
+                customProgramGroup.style.display = 'block';
+                customProgramInput.required = true;
+            } else {
+                customProgramGroup.style.display = 'none';
+                customProgramInput.required = false;
+                customProgramInput.value = '';
+            }
+        });
+
+        const sourceSelect = document.getElementById('source');
+        const customSourceGroup = document.getElementById('customSourceGroup');
+        const customSourceInput = document.getElementById('customSource');
+
+        sourceSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'Custom') {
+                customSourceGroup.style.display = 'block';
+                customSourceInput.required = true;
+            } else {
+                customSourceGroup.style.display = 'none';
+                customSourceInput.required = false;
+                customSourceInput.value = '';
+            }
+        });
+
+        const campaignTypeSelect = document.getElementById('campaignType');
+        const customCampaignGroup = document.getElementById('customCampaignGroup');
+        const customCampaignInput = document.getElementById('customCampaign');
+
+        campaignTypeSelect.addEventListener('change', (e) => {
+            if (e.target.value === 'Custom') {
+                customCampaignGroup.style.display = 'block';
+                customCampaignInput.required = true;
+            } else {
+                customCampaignGroup.style.display = 'none';
+                customCampaignInput.required = false;
+                customCampaignInput.value = '';
+            }
+        });
+
+        // Handle preset buttons
+        document.querySelectorAll('.preset-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.getElementById('baseUrl').value = btn.dataset.url;
+            });
+        });
+
+        // Form submission
+        document.getElementById('utmForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            console.log('Form submitted!');
+            
+            try {
+                let baseUrl = document.getElementById('baseUrl').value.trim();
+                const yearMonth = document.getElementById('yearMonth').value.trim();
+                
+                console.log('Base URL:', baseUrl);
+                console.log('Year Month:', yearMonth);
+                
+                // Ensure URL has protocol
+                if (!baseUrl.startsWith('http://') && !baseUrl.startsWith('https://')) {
+                    baseUrl = 'https://' + baseUrl;
+                }
+                
+                let program = document.getElementById('program').value;
+                if (program === 'Custom') {
+                    program = document.getElementById('customProgram').value.trim();
+                }
+                if (!program) {
+                    alert('Please select a program');
+                    return;
+                }
+                
+                let source = document.getElementById('source').value;
+                if (source === 'Custom') {
+                    source = document.getElementById('customSource').value.trim();
+                }
+                if (!source) {
+                    alert('Please select a source');
+                    return;
+                }
+                
+                let campaignType = document.getElementById('campaignType').value;
+                if (campaignType === 'Custom') {
+                    campaignType = document.getElementById('customCampaign').value.trim();
+                }
+                if (!campaignType) {
+                    alert('Please select a campaign type');
+                    return;
+                }
+                
+                const content = document.getElementById('content').value.trim();
+                const term = document.getElementById('term').value.trim();
+
+                console.log('Program:', program);
+                console.log('Source:', source);
+                console.log('Campaign Type:', campaignType);
+
+                // Build UTM campaign name: YYYYMM_Program_Source_CampaignType
+                const campaignName = `${yearMonth}_${program}_${source}_${campaignType}`;
+                console.log('Campaign Name:', campaignName);
+
+                // Build URL with UTM parameters
+                const url = new URL(baseUrl);
+                url.searchParams.set('utm_source', source);
+                url.searchParams.set('utm_medium', campaignType);
+                url.searchParams.set('utm_campaign', campaignName);
+                
+                if (content) url.searchParams.set('utm_content', content);
+                if (term) url.searchParams.set('utm_term', term);
+
+                const generatedLink = url.toString();
+                console.log('Generated Link:', generatedLink);
+
+                // Display result
+                document.getElementById('generatedLink').textContent = generatedLink;
+                const outputSection = document.getElementById('outputSection');
+                outputSection.classList.add('visible');
+                outputSection.style.display = 'block'; // Force display
+                console.log('Output section should be visible now');
+
+                // Auto-copy to clipboard
+                const copyBtn = document.getElementById('copyBtn');
+                try {
+                    await navigator.clipboard.writeText(generatedLink);
+                    copyBtn.textContent = '✓ Copied!';
+                    copyBtn.classList.add('copied');
+                    
+                    setTimeout(() => {
+                        copyBtn.textContent = 'Copy';
+                        copyBtn.classList.remove('copied');
+                    }, 3000);
+                } catch (err) {
+                    console.error('Failed to auto-copy:', err);
+                    copyBtn.textContent = 'Copy';
+                }
+
+                // Build breakdown
+                const breakdown = [
+                    { name: 'utm_source', value: source },
+                    { name: 'utm_medium', value: campaignType },
+                    { name: 'utm_campaign', value: campaignName },
+                ];
+                
+                if (content) breakdown.push({ name: 'utm_content', value: content });
+                if (term) breakdown.push({ name: 'utm_term', value: term });
+
+                const breakdownHTML = breakdown.map(param => `
+                    <div class="utm-param">
+                        <div class="utm-param-name">${param.name}</div>
+                        <div class="utm-param-value">${param.value}</div>
+                    </div>
+                `).join('');
+
+                document.getElementById('utmBreakdown').innerHTML = breakdownHTML;
+
+                // Scroll to output
+                setTimeout(() => {
+                    document.getElementById('outputSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+                }, 100);
+            } catch (error) {
+                console.error('Error generating UTM link:', error);
+                alert('Error: ' + error.message + '. Please check your URL format and try again.');
+            }
+        });
+
+        // Copy button
+        document.getElementById('copyBtn').addEventListener('click', async () => {
+            const link = document.getElementById('generatedLink').textContent;
+            const btn = document.getElementById('copyBtn');
+            
+            try {
+                await navigator.clipboard.writeText(link);
+                btn.textContent = '✓ Copied!';
+                btn.classList.add('copied');
+                
+                setTimeout(() => {
+                    btn.textContent = 'Copy';
+                    btn.classList.remove('copied');
+                }, 2000);
+            } catch (err) {
+                console.error('Failed to copy:', err);
+                btn.textContent = '✗ Failed';
+            }
+        });
+    </script>
+</body>
+</html>
